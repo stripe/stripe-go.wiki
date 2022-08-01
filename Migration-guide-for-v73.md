@@ -175,17 +175,6 @@ Default API version changed to "2022-07-28".
     | Charge | `ChargePaymentMethodDetailsAcssDebit` | `ChargePaymentMethodDetailsACSSDebit` |
     | Charge | `ChargePaymentMethodDetailsTypeAcssDebit` | `ChargePaymentMethodDetailsTypeACSSDebit` |
 
-  - `Amex` to `AmEx`
-    | Resource | Old name | New name |
-    | --- | --- | --- |
-    | Charge | `ChargePaymentMethodDetailsCardWallet.AmexExpressCheckout` | `ChargePaymentMethodDetailsCardWallet.AmExExpressCheckout` |
-    | Charge | `ChargePaymentMethodDetailsCardWalletAmexExpressCheckout` | `ChargePaymentMethodDetailsCardWalletAmExExpressCheckout` |
-    | PaymentMethod | `PaymentMethodCardBrandAmex` | `PaymentMethodCardBrandAmEx` |
-    | PaymentMethod | `PaymentMethodCardWalletTypeAmexExpressCheckout` | `PaymentMethodCardWalletTypeAmExExpressCheckout` |
-    | PaymentMethod | `PaymentMethodCardWalletAmexExpressCheckout` | `PaymentMethodCardWalletAmExExpressCheckout` |
-    | SetupIntent | `SetupIntentPaymentMethodOptionsCardNetwork.SetupIntentPaymentMethodOptionsCardNetworkAmex` | `SetupIntentPaymentMethodOptionsCardNetwork.SetupIntentPaymentMethodOptionsCardNetworkAmEx` |
-
-
   - `Bic` to `BIC`
     | Resource | Old name | New name |
     | --- | --- | --- |
