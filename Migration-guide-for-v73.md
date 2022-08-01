@@ -674,6 +674,72 @@ Default API version changed to "2022-07-28".
   | Topup | `Transfer.Destination` | `*TransferDestination` | `*Account` | `transfer.destination` should be (expandable) Account (previously, `UnmarshalJSON` would write the Account into `TransferDestination.Account`, but this should already be handled by `Account`'s `UnmarshalJSON`) |
   | Transfer | `Transfer.SourceTransaction` | `*BalanceTransactionSource` | `*Charge` | `transfer.source_transaction` should be (expandable) Charge |
 
+- Update the Webhook `ConstructEvent`, `ConstructEventIgnoringTolerance` and `ConstructEventWithTolerance` functions to return an error when the webhook event's API version does not match the stripe-go library API version. 
+  - This prevents potential errors where the webhook API version does not match the stripe-go API version, thus deserializing in an incorrect state. This is consistent with stripe-java and stripe-dotnet.
+  - You can revert to the original behavior by switching to `ConstructEventWithOptions` and setting `ignoreAPIVersionMismatch: false`.
+    - If you wish to opt-out and previously used `ConstructEventIgnoringTolerance`, this would now become:
+    ```
+    ConstructEventWithOptions(payload, header, secret, ConstructEventOptions{ignoreTolerance: true, ignoreAPIVersionMismatch: false})
+     ```
+    - If you wish to opt-out and previously used `ConstructEventWithTolerance`, this would now become:
+    ```
+    ConstructEventWithOptions(payload, header, secret, ConstructEventOptions{tolerance: tolerance, ignoreAPIVersionMismatch: false})
+     ```
+- Update ErrorType and ErrorCode values:
+  - Remove deprecated `ErrorType` values and associated struct definitions: 
+    - `"api_connection_error"`, `APIConnectionError`
+    - `"authentication_error"`, `AuthenticationError`
+    - `"more_permissions_required"`, `PermissionError`
+    - `"rate_limit_error`, `RateLimitError`
+  - Remove deprecated `ErrorCode` values:
+    - `"account_already_exists"`
+    - `"order_creation_failed"`
+    - `"order_required_settings"`
+    - `"order_status_invalid"`
+    - `"order_upstream_timeout"`
+    - `"upstream_order_creation_failed"`
+  - Add new `ErrorCode` values:
+    - `"account_error_country_change_requires_additional_steps"`
+    - `"account_information_mismatch"`
+    - `"acss_debit_session_incomplete"`
+    - `"bank_account_bad_routing_numbers"`
+    - `"billing_invalid_mandate"`
+    - `"cardholder_phone_number_required"`
+    - `"clearing_code_unsupported"`
+    - `"country_code_invalid"`
+    - `"debit_not_authorized"`
+    - `"instant_payouts_limit_exceeded"`
+    - `"insufficient_funds"`
+    - `"intent_invalid_state"`
+    - `"intent_verification_method_missing"`
+    - `"invoice_no_payment_method_types"`
+    - `"invoice_on_behalf_of_not_editable"`
+    - `"no_account"`
+    - `"payment_intent_konbini_rejected_confirmation_number"`
+    - `"payment_intent_mandate_invalid"`
+    - `"payment_intent_payment_attempt_expired"`
+    - `"payment_method_bank_account_already_verified"`
+    - `"payment_method_bank_account_blocked"`
+    - `"payment_method_billing_details_address_missing"`
+    - `"payment_method_currency_mismatch"`
+    - `"payment_method_invalid_parameter"`
+    - `"payment_method_invalid_parameter_testmode"`
+    - `"payment_method_microdeposit_failed"`
+    - `"payment_method_microdeposit_verification_amounts_invalid"`
+    - `"payment_method_microdeposit_verification_amounts_mismatch"`
+    - `"payment_method_microdeposit_verification_attempts_exceeded"`
+    - `"payment_method_microdeposit_verification_descriptor_code_mismatch"`
+    - `"payment_method_microdeposit_verification_timeout"`
+    - `"payment_method_provider_decline"`
+    - `"payment_method_provider_timeout"`
+    - `"payment_method_unsupported_type"`
+    - `"platform_account_required"`
+    - `"refer_to_customer"`
+    - `"refund_disputed_payment"`
+    - `"return_intent_already_processed"`
+    - `"setup_intent_setup_attempt_expired"`
+    - `"terminal_location_country_unsupported"`
+    - `"transfer_source_balance_parameters_mismatch"`
 - Move `BalanceTransaction` iterator from `balance.go` to `balancetransaction.go`
 - Fix `BalanceTransactionSource` `UnmarshalJSON` for when `BalanceTransactionSource.Type == "transfer_reversal"` (previously, we were checking if `Type == "reversal"`, which was always false)
 - For BankAccount and Card client methods, check that exactly one of `params.Account` and `params.Customer` is set (previously they could both be set, but only one would be used, and it was different between BankAccount and Card)
@@ -692,7 +758,10 @@ Default API version changed to "2022-07-28".
 
 ## Removed
 
-- Remove `AccountCapability` enum definition. This was not referenced in the library.
+- Remove the legacy `Order` API. This API is deprecated.
+  - Remove deprecated resources: `Order`, `OrderItem` and `OrderReturn`
+  - Remove `Charge.order` field, which was a reference to legacy `Order`
+  - Remove deprecated events `order.payment_succeeded`, `order.updated` and `order_return.created`- Remove `AccountCapability` enum definition. This was not referenced in the library.
 - Remove `UnmarshalJSON` for resources that are not expandable: `BillingPortalSession`, `Capability`, `CheckoutSession`, `FileLink`, `InvoiceItem`, `LineItem`, `Person`, `WebhookEndpoint`
 - Remove `AccountRejectReason` (was only referenced in `account/client_test.go`, actual `AccountRejectParams.Reason` is `*string`)
 - Remove `AccountParams.RequestedCapabilities` (use Capabilities instead: https://stripe.com/docs/connect/account-capabilities)
