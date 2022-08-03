@@ -679,11 +679,11 @@ Default API version changed to "2022-07-28".
   - You can revert to the original behavior by switching to `ConstructEventWithOptions` and setting `ignoreAPIVersionMismatch: false`.
     - If you wish to opt-out and previously used `ConstructEventIgnoringTolerance`, this would now become:
     ```
-    ConstructEventWithOptions(payload, header, secret, ConstructEventOptions{ignoreTolerance: true, ignoreAPIVersionMismatch: false})
+    ConstructEventWithOptions(payload, header, secret, ConstructEventOptions{IgnoreTolerance: true, IgnoreAPIVersionMismatch: false})
      ```
     - If you wish to opt-out and previously used `ConstructEventWithTolerance`, this would now become:
     ```
-    ConstructEventWithOptions(payload, header, secret, ConstructEventOptions{tolerance: tolerance, ignoreAPIVersionMismatch: false})
+    ConstructEventWithOptions(payload, header, secret, ConstructEventOptions{Tolerance: tolerance, IgnoreAPIVersionMismatch: false})
      ```
 - Update ErrorType and ErrorCode values:
   - Remove deprecated `ErrorType` values and associated struct definitions: 
