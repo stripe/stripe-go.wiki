@@ -1,5 +1,5 @@
 # Changes in v73
-Default API version changed to "2022-07-28".
+Default API version changed to "2022-08-01".
 
 ## Added
 
@@ -41,9 +41,9 @@ Default API version changed to "2022-07-28".
   | Old name | New name |
   | --- | --- |
   | Account | Accounts |
-  | BalanceTransaction | BalanceTransaction |
-  | CountrySpec | CountrySpec |
-  | PaymentSource | PaymentSource |
+  | BalanceTransaction | BalanceTransactions |
+  | CountrySpec | CountrySpecs |
+  | PaymentSource | PaymentSources |
 
 - Rename structs, fields, enums, and methods to be consistent with the library's naming conventions and with the other Stripe SDKs.
 
