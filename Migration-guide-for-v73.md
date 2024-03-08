@@ -490,7 +490,7 @@ Default API version changed to "2022-08-01".
     | CreditNote | `CreditNoteLineItemListPreviewParams` | `CreditNotePreviewLinesParams` |
     | CreditNote | `CreditNoteLineItemListParams` | `CreditNoteListLinesParams` |
     | Customer | `CustomerInvoiceCustomField` | `CustomerInvoiceSettingsCustomField`|
-    | Customer | `CustomerInvoiceCustomFieldParams` | `Customer dInvoiceSettingsCustomFieldParams`|
+    | Customer | `CustomerInvoiceCustomFieldParams` | `CustomerInvoiceSettingsCustomFieldParams`|
     | Customer | `CustomerShippingDetails` | `CustomerShipping` |
     | Customer | `CustomerShippingDetailsParams` | `CustomerShippingParams` |
     | Dispute | `EvidenceDetails` | `DisputeEvidenceDetails` |
