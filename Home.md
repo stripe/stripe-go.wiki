@@ -16,6 +16,6 @@ Major version | API Version | Changelog
 73 | 2022-08-01 | [Migration guide for v73](https://github.com/stripe/stripe-go/wiki/Migration-guide-for-v73)
 72 | 2020-08-27 | [Changelog for v72](https://github.com/stripe/stripe-go/blob/master/CHANGELOG.md#7200---2020-08-31)
 71 | 2020-03-02 | [Migration guide for v71](https://github.com/stripe/stripe-go/blob/master/v71_migration_guide.md)
-70 | 2020-03-02 | [Changelog for v70](https://github.com/stripe/stripe-go/blob/master/CHANGELOG.md#7000---2020-03-03)
+
 
 
