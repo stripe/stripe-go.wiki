@@ -18,10 +18,4 @@ Major version | API Version | Changelog
 71 | 2020-03-02 | [Migration guide for v71](https://github.com/stripe/stripe-go/blob/master/v71_migration_guide.md)
 70 | 2020-03-02 | [Changelog for v70](https://github.com/stripe/stripe-go/blob/master/CHANGELOG.md#7000---2020-03-03)
 
-* [Migration guide for v75](wiki/Migration-guide-for-v76)
-* [Migration guide for v75](wiki/Migration-guide-for-v75)
-* [Migration guide for v75](wiki/Migration-guide-for-v75)
-* [Migration guide for v74](wiki/Migration-guide-for-v74)
-* [Migration guide for v73](wiki/Migration-guide-for-v73)
-* [Migration guide for v72](wiki/Migration-guide-for-v72)
-* [Migration guide for v71](wiki/Migration-guide-for-v71)
+
