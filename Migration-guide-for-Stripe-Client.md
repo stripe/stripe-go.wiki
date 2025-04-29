@@ -1,0 +1,112 @@
+# High-level description of changes
+`stripe.Client` is replacing `client.API`. You create the former using `stripe.NewClient(stripeKey)`. It’s almost a drop-in replacement, except for the differences listed below.  
+
+1. Service method names now align with Stripe API docs. The `stripe.Client` uses `Create`, `Retrieve`, `Update`, and `Delete` (instead of `New`, `Get`, `Update`, and `Del`).  
+2. The first argument of each service method is a `context.Context`.  
+3. Parameter objects are now method-specific. For example, `CustomerCreateParams` and `CustomerDeleteParams` instead of simply `CustomerParams`. This allows us to put the right fields in the right methods at compile time.  
+4. Services are all version-namespaced for symmetry. E.g. `stripeClient.V1Accounts` and `stripeClient.V2Accounts`.  
+5. `List` methods return an `iter.Seq2`, so they can be ranged over without explicit calls to `Next`, `Current`, and `Err`.
+
+# Details of migration
+
+## Creating a client
+
+The new `stripe.Client` is almost, but not quite, a drop-in replacement for `client.API`. You create a new client using `stripe.NewClient(apiKey)`. You can replace `client.API` construction with `stripe.Client` using this regex:
+
+```
+/client.New\((.*), nil\)/stripe.NewClient($1)/
+```
+
+**Before**
+```go
+sc := client.New(env().StripeKey, nil)
+```
+
+**After**
+```go
+sc := stripe.Client(env().StripeKey)
+```
+
+
+If you are passing in your own `stripe.Backends` into `client.New`, you pass them into the `stripe.Client` as follows
+
+```go
+sc := stripe.NewClient(stripeKey, stripe.WithBackends(backends))
+```
+
+#### CRUD methods
+
+CRUD methods are now called `Create`, `Retrieve`, `Update`, and `Delete`
+
+| Old | New |
+| :---- | :---- |
+| <pre><code>params := &stripe.CustomerParams{...}     &#10;params.Context = context.TODO() &#10;sc.Customers.New(params)</code></pre>  |  <pre><code>params := &stripe.CustomerCreateParams{...} &#10;sc.V1Customers.Create(context.TODO(), params)</code></pre>  |
+| <pre><code>params := &stripe.CustomerParams{...}     &#10;params.Context = context.TODO() &#10;sc.Customers.New(params)</code></pre>  |  <pre><code>params := &stripe.CustomerCreateParams{...} &#10;sc.V1Customers.Create(context.TODO(), params)</code></pre>  |
+| <pre><code>params := &stripe.CustomerParams{...}     &#10;params.Context = context.TODO() &#10;sc.Customers.Get(params)</code></pre>  |  <pre><code>params := &stripe.CustomerRetrieveParams{...} &#10;sc.V1Customers.Retrieve(context.TODO(), params)</code></pre>  |
+| <pre><code>params := &stripe.CustomerParams{...}     &#10;params.Context = context.TODO() &#10;sc.Customers.Update(params)</code></pre>  |  <pre><code>params := &stripe.CustomerUpdateParams{...} &#10;sc.V1Customers.Update(context.TODO(), params)</code></pre>  |
+| <pre><code>params := &stripe.CustomerParams{...}     &#10;params.Context = context.TODO() &#10;sc.Customers.Del(params)</code></pre>  |  <pre><code>params := &stripe.CustomerDeleteParams{...} &#10;sc.V1Customers.Delete(context.TODO(), params)</code></pre>  |
+
+## List methods
+
+**OLD**
+
+```go
+i := sc.Customers.List(&stripe.CustomerListParams{})
+for i.Next() {
+	cust := i.Customer()
+	// handle cust
+}
+if err := i.Err(); err != nil {
+	// handle err
+}
+```
+
+**NEW**
+
+```go
+params := &stripe.CustomerListParams{}
+for cust, err := range sc.V1Customers.List(context.TODO(), params) {
+	// handle err
+	// handle cust
+}
+```
+
+## Method-specific Params
+
+All params are now method-specific. This prevents runtime errors where you pass the wrong params to the Stripe API.  
+**Old**
+
+```go
+params := &stripe.CustomerParams{Name: "Jenny Rosen"}
+params.Context = context.TODO()
+sc.Customers.Del(params) // ❌ -- runtime error from Stripe: Name param not allowed
+```
+
+The general pattern is:
+
+* Old: `{resource_name}{subresource_names?}Params`  
+* New: `{resource_name}{method_name}{subresource_names?}Params`
+
+**Old**
+
+```go
+params := &stripe.AppsSecretParams{
+	Name:    stripe.String("sec_123"),
+	Payload: stripe.String("very secret string"),
+	Scope: &stripe.AppsSecretScopeParams{
+		Type: stripe.String(stripe.AppsSecretScopeTypeAccount),
+	},
+}
+```
+
+**New**
+
+```go
+params := &stripe.AppsSecretCreateParams{
+	Name:    stripe.String("sec_123"),
+	Payload: stripe.String("very secret string"),
+	Scope: &stripe.AppsSecretCreateScopeParams{
+		Type: stripe.String(stripe.AppsSecretScopeTypeAccount),
+	},
+}
+```
