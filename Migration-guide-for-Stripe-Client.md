@@ -40,11 +40,10 @@ CRUD methods are now called `Create`, `Retrieve`, `Update`, and `Delete`
 
 | Old | New |
 | :---- | :---- |
-| <pre><code>params := &stripe.CustomerParams{...}     &#10;params.Context = context.TODO() &#10;sc.Customers.New(params)</code></pre>  |  <pre><code>params := &stripe.CustomerCreateParams{...} &#10;sc.V1Customers.Create(context.TODO(), params)</code></pre>  |
-| <pre><code>params := &stripe.CustomerParams{...}     &#10;params.Context = context.TODO() &#10;sc.Customers.New(params)</code></pre>  |  <pre><code>params := &stripe.CustomerCreateParams{...} &#10;sc.V1Customers.Create(context.TODO(), params)</code></pre>  |
-| <pre><code>params := &stripe.CustomerParams{...}     &#10;params.Context = context.TODO() &#10;sc.Customers.Get(params)</code></pre>  |  <pre><code>params := &stripe.CustomerRetrieveParams{...} &#10;sc.V1Customers.Retrieve(context.TODO(), params)</code></pre>  |
-| <pre><code>params := &stripe.CustomerParams{...}     &#10;params.Context = context.TODO() &#10;sc.Customers.Update(params)</code></pre>  |  <pre><code>params := &stripe.CustomerUpdateParams{...} &#10;sc.V1Customers.Update(context.TODO(), params)</code></pre>  |
-| <pre><code>params := &stripe.CustomerParams{...}     &#10;params.Context = context.TODO() &#10;sc.Customers.Del(params)</code></pre>  |  <pre><code>params := &stripe.CustomerDeleteParams{...} &#10;sc.V1Customers.Delete(context.TODO(), params)</code></pre>  |
+| <pre><code>params := &stripe.CustomerParams{...}&#10;params.Context = context.TODO() &#10;sc.Customers.New(params)</code></pre>  |  <pre><code>params := &stripe.CustomerCreateParams{...} &#10;sc.V1Customers.Create(context.TODO(), params)</code></pre>  |
+| <pre><code>params := &stripe.CustomerParams{...}&#10;params.Context = context.TODO() &#10;sc.Customers.Get(params)</code></pre>  |  <pre><code>params := &stripe.CustomerRetrieveParams{...} &#10;sc.V1Customers.Retrieve(context.TODO(), params)</code></pre>  |
+| <pre><code>params := &stripe.CustomerParams{...}&#10;params.Context = context.TODO() &#10;sc.Customers.Update(params)</code></pre>  |  <pre><code>params := &stripe.CustomerUpdateParams{...} &#10;sc.V1Customers.Update(context.TODO(), params)</code></pre>  |
+| <pre><code>params := &stripe.CustomerParams{...}&#10;params.Context = context.TODO() &#10;sc.Customers.Del(params)</code></pre>  |  <pre><code>params := &stripe.CustomerDeleteParams{...} &#10;sc.V1Customers.Delete(context.TODO(), params)</code></pre>  |
 
 ## List methods
 
