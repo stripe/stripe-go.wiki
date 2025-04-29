@@ -34,7 +34,7 @@ If you are passing in your own `stripe.Backends` into `client.New`, you pass the
 sc := stripe.NewClient(stripeKey, stripe.WithBackends(backends))
 ```
 
-#### CRUD methods
+## CRUD methods
 
 CRUD methods are now called `Create`, `Retrieve`, `Update`, and `Delete`
 
