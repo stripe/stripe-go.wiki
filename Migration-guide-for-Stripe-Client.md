@@ -76,9 +76,9 @@ All params are now method-specific. This prevents runtime errors where you pass 
 **Old**
 
 ```go
-params := &stripe.CustomerParams{Name: "Jenny Rosen"}
+params := &stripe.CustomerParams{Name: stripe.String("Jenny Rosen")}
 params.Context = context.TODO()
-sc.Customers.Del(params) // ❌ -- runtime error from Stripe: Name param not allowed
+sc.Customers.Del("cus_123", params) // ❌ -- runtime error from Stripe: Name param not allowed
 ```
 
 The general pattern is:
