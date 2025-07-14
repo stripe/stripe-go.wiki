@@ -24,7 +24,7 @@ sc := client.New(env().StripeKey, nil)
 
 **After**
 ```go
-sc := stripe.Client(env().StripeKey)
+sc := stripe.NewClient(env().StripeKey)
 ```
 
 
