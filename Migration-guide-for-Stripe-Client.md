@@ -109,3 +109,53 @@ params := &stripe.AppsSecretCreateParams{
 	},
 }
 ```
+
+# Migrating from global configuration
+In the global configuration pattern, instead of making calls to Stripe through a client, you set a global `stripe.APIKey` (as well as possibly other globally-configured options) and use package-level functions. For example:
+```go
+stripe.APIKey = "sk_test_123"
+
+cust, err := customer.New(params) // uses the global stripe.APIKey
+```
+
+Instead, to use `stripe.Client`, the above code would be written as:
+
+```go
+sc := stripe.NewClient("sk_test_123")
+
+cust, err := sc.V1Customers.Create(context.TODO(), params)
+```
+
+Each `stripe.Client` can be configured with a different API key, a different HTTP client, a different backend, etc., does not depend on global state, and is easy to mock/configure for testing. The global configuration pattern is not supported by new V2 APIs, and will eventually be deprecated.
+
+The migration path is similar to that from `client.API` to `stripe.Client`. Here is how the CRUD methods change:
+
+| Old | New |
+| :---- | :---- |
+| <pre><code>params := &stripe.CustomerParams{...}&#10;params.Context = context.TODO() &#10;customer.New(params)</code></pre>  |  <pre><code>params := &stripe.CustomerCreateParams{...} &#10;sc.V1Customers.Create(context.TODO(), params)</code></pre>  |
+| <pre><code>params := &stripe.CustomerParams{...}&#10;params.Context = context.TODO() &#10;customer.Get(params)</code></pre>  |  <pre><code>params := &stripe.CustomerRetrieveParams{...} &#10;sc.V1Customers.Retrieve(context.TODO(), params)</code></pre>  |
+| <pre><code>params := &stripe.CustomerParams{...}&#10;params.Context = context.TODO() &#10;customer.Update(params)</code></pre>  |  <pre><code>params := &stripe.CustomerUpdateParams{...} &#10;sc.V1Customers.Update(context.TODO(), params)</code></pre>  |
+| <pre><code>params := &stripe.CustomerParams{...}&#10;params.Context = context.TODO() &#10;customer.Del(params)</code></pre>  |  <pre><code>params := &stripe.CustomerDeleteParams{...} &#10;sc.V1Customers.Delete(context.TODO(), params)</code></pre>  |
+
+And the list methods change as follows:
+
+**OLD**
+```go
+i := customer.List(&stripe.CustomerListParams{})
+for i.Next() {
+	cust := i.Customer()
+	// handle cust
+}
+if err := i.Err(); err != nil {
+	// handle err
+}
+```
+
+**NEW**
+```go
+params := &stripe.CustomerListParams{}
+for cust, err := range sc.V1Customers.List(context.TODO(), params) {
+	// handle err
+	// handle cust
+}
+```
