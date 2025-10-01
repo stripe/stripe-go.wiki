@@ -9,6 +9,7 @@ Below is a list of major versions of the stripe-go library (going back till 2020
 
 Major version | API Version | Changelog
 -----|----|-----
+83 | 2025-09-30.clover | [Changelog for v83](https://github.com/stripe/stripe-go/blob/v83.0.0/CHANGELOG.md#8300---2025-09-30)
 82 | 2025-03-31.basil | [Migration guide for v82](https://github.com/stripe/stripe-go/wiki/Migration-guide-for-v82)
 81 | 2024-10-28.acacia | [Changelog for v81](https://github.com/stripe/stripe-go/blob/master/CHANGELOG.md#8100---2024-10-29)
 80 | 2024-09-30.acacia | [Changelog for v80](https://github.com/stripe/stripe-go/blob/master/CHANGELOG.md#8000---2024-10-01)
