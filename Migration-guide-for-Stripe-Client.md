@@ -64,7 +64,8 @@ if err := i.Err(); err != nil {
 
 ```go
 params := &stripe.CustomerListParams{}
-for cust, err := range sc.V1Customers.List(context.TODO(), params) {
+ctx := context.TODO()
+for cust, err := range sc.V1Customers.List(ctx, params).All(ctx) {
 	// handle err
 	// handle cust
 }
@@ -154,7 +155,8 @@ if err := i.Err(); err != nil {
 **NEW**
 ```go
 params := &stripe.CustomerListParams{}
-for cust, err := range sc.V1Customers.List(context.TODO(), params) {
+ctx := context.TODO()
+for cust, err := range sc.V1Customers.List(ctx, params).All(ctx) {
 	// handle err
 	// handle cust
 }
